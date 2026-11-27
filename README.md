@@ -1,4 +1,4 @@
-\# AI Inbox Triage Automation
+ AI Inbox Triage Automation
 
 
 
@@ -6,7 +6,7 @@ An AI-powered inbox triage workflow built using \*\*n8n\*\* to streamline the pr
 
 
 
-\## Overview
+ Overview
 
 
 
@@ -14,7 +14,7 @@ AI Inbox Triage Automation demonstrates how workflow automation and AI can help 
 
 
 
-\## Project Goals
+ Project Goals
 
 
 
@@ -28,7 +28,7 @@ AI Inbox Triage Automation demonstrates how workflow automation and AI can help 
 
 
 
-\## Tech Stack
+ Tech Stack
 
 
 
@@ -40,7 +40,7 @@ AI Inbox Triage Automation demonstrates how workflow automation and AI can help 
 
 
 
-\## Project Structure
+Project Structure
 
 
 
@@ -63,8 +63,7 @@ n8n-ai-triage-automation/
 ```
 
 
-
-\## Getting Started
+Getting Started
 
 
 
@@ -82,7 +81,7 @@ n8n-ai-triage-automation/
 
 
 
-\## Security
+ Security
 
 
 
@@ -94,7 +93,7 @@ n8n-ai-triage-automation/
 
 
 
-\## Learning Outcomes
+ Learning Outcomes
 
 
 
@@ -108,7 +107,7 @@ n8n-ai-triage-automation/
 
 
 
-\## Author
+ Author
 
 
 
