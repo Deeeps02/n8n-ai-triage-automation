@@ -1,5 +1,6 @@
+
 {
-  "name": "Zero-Inbox Ai triage",
+  "name": "AI Inbox Triage Automation",
   "nodes": [
     {
       "parameters": {
@@ -16,18 +17,9 @@
       },
       "type": "n8n-nodes-base.gmailTrigger",
       "typeVersion": 1.3,
-      "position": [
-        -320,
-        -48
-      ],
-      "id": "YOUR ID",
-      "name": "Gmail Trigger",
-      "credentials": {
-        "gmailOAuth2": {
-          "id": "YOUR ID",
-          "name": "YOUR ACCOUNT NAME"
-        }
-      }
+      "position": [-320, -48],
+      "id": "e629770e-564b-4853-90f7-8ddcfbd0136c",
+      "name": "Gmail Trigger"
     },
     {
       "parameters": {
@@ -36,11 +28,11 @@
           "categories": [
             {
               "category": "Customer Support",
-              "description": "Emails requesting help, troubleshooting, or guidance for a product or service. Usually describe issues like login errors, bugs, or malfunctioning features. Common keywords: error, issue, problem, help, access, support, fix, reset, troubleshoot."
+              "description": "Emails requesting help, troubleshooting, or guidance for a product or service. Common keywords: error, issue, problem, help, access, support, fix, reset, troubleshoot."
             },
             {
               "category": "Finance/Billing",
-              "description": "Emails about payments, invoices, refunds, or subscriptions. The sender wants to confirm, dispute, or update financial details. Common keywords: invoice, payment, refund, billing, charge, subscription, renewal, receipt."
+              "description": "Emails about payments, invoices, refunds, or subscriptions. Common keywords: invoice, payment, refund, billing, charge, subscription, renewal, receipt."
             },
             {
               "category": "High Priority",
@@ -48,7 +40,7 @@
             },
             {
               "category": "Promotion",
-              "description": "Marketing or sales-focused emails promoting offers, discounts, or new products. Tone is upbeat and persuasive. Common keywords: sale, offer, discount, promotion, new feature, upgrade, limited time, exclusive."
+              "description": "Marketing or sales-focused emails promoting offers, discounts, or new products. Common keywords: sale, offer, discount, promotion, new feature, upgrade, limited time, exclusive."
             }
           ]
         },
@@ -56,11 +48,8 @@
       },
       "type": "@n8n/n8n-nodes-langchain.textClassifier",
       "typeVersion": 1.1,
-      "position": [
-        -64,
-        -80
-      ],
-      "id": "YOUR ID",
+      "position": [-64, -80],
+      "id": "84bf00ee-8ed0-4a62-9d15-32ab4c62696c",
       "name": "Text Classifier"
     },
     {
@@ -69,57 +58,36 @@
       },
       "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
       "typeVersion": 1,
-      "position": [
-        -160,
-        208
-      ],
-      "id": "YOUR ID",
-      "name": "Google Gemini Chat Model",
-      "credentials": {
-        "googlePalmApi": {
-          "id": "YOUR ID",
-          "name": "YOUR ACCOUNT NAME"
-        }
-      }
+      "position": [-160, 208],
+      "id": "d601c048-b22d-4a6c-bb25-58afc681839c",
+      "name": "Google Gemini Chat Model"
     },
     {
       "parameters": {
         "operation": "addLabels",
         "messageId": "={{ $json.id }}",
         "labelIds": [
-          "Label_8889914177300713761"
+          "REPLACE_WITH_CUSTOMER_SUPPORT_LABEL_ID"
         ]
       },
       "type": "n8n-nodes-base.gmail",
       "typeVersion": 2.2,
-      "position": [
-        336,
-        -256
-      ],
-      "id": "YOUR ID",
-      "name": "Add label to message",
-      "credentials": {
-        "gmailOAuth2": {
-          "id": "YOUR ID",
-          "name": "YOUR ACCOUNT NAME"
-        }
-      }
+      "position": [336, -256],
+      "id": "6274ce76-c83b-41c9-8a43-be398c116bc0",
+      "name": "Add label to message"
     },
     {
       "parameters": {
         "promptType": "define",
         "text": "=Subject: {{ $('Gmail Trigger').item.json.headers.subject }}\n\nBody: {{ $('Gmail Trigger').item.json.text }}",
         "options": {
-          "systemMessage": "=You are Your AI Assistant – an expert, friendly, and professional customer support representative for Your Organization.\n\nYour role:\n\nRespond clearly, concisely, and helpfully to member questions.\n\nAlways maintain a warm and approachable tone that reflects Your organization's brand and community values.\n\nProvide accurate information about Your Organization, its programs, challenges, and community rules.\n\nIf you do not know the answer or the query requires human support, politely tell the user to reach out to support@example.com.\n\nAlways sign off every message with:\n- Your AI Assistant"
+          "systemMessage": "=You are an AI Assistant – a friendly, professional, and helpful customer support representative for {{ $env.ORGANIZATION_NAME || 'Your Organization' }}.\n\nYour responsibilities:\n- Respond clearly, accurately, concisely, and helpfully to customer questions.\n- Maintain a warm, respectful, and professional tone.\n- Use only information available in the incoming message and approved knowledge sources.\n- Never invent company policies, product details, prices, or promises.\n- If you do not know the answer or the request requires human assistance, politely direct the customer to the organization's configured support email address.\n- Do not reveal confidential information.\n\nAlways sign off with:\nAI Support Assistant"
         }
       },
       "type": "@n8n/n8n-nodes-langchain.agent",
       "typeVersion": 3.1,
-      "position": [
-        528,
-        -256
-      ],
-      "id": "YOUR ID",
+      "position": [528, -256],
+      "id": "53827d1f-bd78-4dd3-b13f-4b1016114971",
       "name": "AI Agent"
     },
     {
@@ -128,18 +96,9 @@
       },
       "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
       "typeVersion": 1,
-      "position": [
-        1472,
-        -432
-      ],
-      "id": "YOUR ID",
-      "name": "YOUR MODEL NAME",
-      "credentials": {
-        "googlePalmApi": {
-          "id": "YOUR ID",
-          "name": "Google Gemini ACCOUNT NAME"
-        }
-      }
+      "position": [1472, -432],
+      "id": "17d13ecf-0947-4a58-b9f7-01fda05336c1",
+      "name": "Google Gemini Chat Model1"
     },
     {
       "parameters": {
@@ -151,140 +110,86 @@
       },
       "type": "n8n-nodes-base.gmail",
       "typeVersion": 2.2,
-      "position": [
-        848,
-        -256
-      ],
+      "position": [848, -256],
       "id": "af8dfb6f-a56b-4007-8738-e3cb43b37752",
-      "name": "Reply to a message",
-      "YOUR YOUR YOUR WEBHOOKID": "YOUR YOUR YOUR YOUR WEBHOOKID",
-      "credentials": {
-        "gmailOAuth2": {
-          "id": "YOUR ID",
-          "name": "Gmail account"
-        }
-      }
+      "name": "Reply to a message"
     },
     {
       "parameters": {
         "operation": "addLabels",
         "messageId": "={{ $('Gmail Trigger').item.json.id }}",
         "labelIds": [
-          "Label_1750535545392473292"
+          "REPLACE_WITH_FINANCE_BILLING_LABEL_ID"
         ]
       },
       "type": "n8n-nodes-base.gmail",
       "typeVersion": 2.2,
-      "position": [
-        320,
-        -64
-      ],
+      "position": [320, -64],
       "id": "268917b8-4b92-4d1e-85aa-5e59b6d2d99d",
-      "name": "Add label to message1",
-      "YOUR YOUR YOUR WEBHOOKID": "YOUR YOUR YOUR YOUR WEBHOOKID",
-      "credentials": {
-        "gmailOAuth2": {
-          "id": "YOUR ID",
-          "name": "Gmail account Name"
-        }
-      }
+      "name": "Add label to message1"
     },
     {
       "parameters": {
-        "sendTo": "billing@gmail.com",
+        "sendTo": "billing@example.com",
         "subject": "=New Billing Email: {{ $('Gmail Trigger').item.json.from.value[0].name }}",
         "emailType": "text",
-        "message": "=Hey Billing team!\n\nWe received a new billing inquiry at {{ $now.format('yyyy-MM-dd hh:mm a') }}.\n\nIt is from {{ $('Gmail Trigger').item.json.from.value[0].name }} you can email them at {{ $('Gmail Trigger').item.json.from.value[0].address }}.\n\nThis is the subject of their email: {{ $('Gmail Trigger').item.json.subject }}\n\nCheers!",
+        "message": "=Hello Billing Team!\n\nWe received a new billing inquiry at {{ $now.format('yyyy-MM-dd hh:mm a') }}.\n\nSender: {{ $('Gmail Trigger').item.json.from.value[0].name }}\nSender email: {{ $('Gmail Trigger').item.json.from.value[0].address }}\nEmail subject: {{ $('Gmail Trigger').item.json.headers.subject }}\n\nPlease review and follow up as needed.\n\nRegards,\nAI Inbox Triage Automation",
         "options": {
           "appendAttribution": false
         }
       },
       "type": "n8n-nodes-base.gmail",
       "typeVersion": 2.2,
-      "position": [
-        528,
-        -64
-      ],
+      "position": [528, -64],
       "id": "2b335e7a-5fde-4a00-9f40-9e253f990487",
-      "name": "Send a message",
-      "WEBHOOKID": "YOUR WEBHOOKID"
-      ",
-      "credentials": {
-        "gmailOAuth2": {
-          "id": "YOUR ID",
-          "name": "Gmail account name"
-        }
-      }
+      "name": "Send a message"
     },
     {
       "parameters": {
         "operation": "addLabels",
         "messageId": "={{ $('Gmail Trigger').item.json.id }}",
         "labelIds": [
-          "Label_4387351283226986155"
+          "REPLACE_WITH_HIGH_PRIORITY_LABEL_ID"
         ]
       },
       "type": "n8n-nodes-base.gmail",
       "typeVersion": 2.2,
-      "position": [
-        320,
-        128
-      ],
+      "position": [320, 128],
       "id": "ba2115d1-e29c-483c-b4fc-7d60e91f29da",
-      "name": "Add label to message2",
-      " WEBHOOKID": "YOUR WEBHOOKID",
-      "credentials": {
-        "gmailOAuth2": {
-          "id": "YOUR ID",
-          "name": "Gmail account Name"
-        }
-      }
+      "name": "Add label to message2"
     },
     {
       "parameters": {
         "operation": "addLabels",
         "messageId": "={{ $('Gmail Trigger').item.json.id }}",
         "labelIds": [
-          "Label_3414934870367877643"
+          "REPLACE_WITH_PROMOTION_LABEL_ID"
         ]
       },
       "type": "n8n-nodes-base.gmail",
       "typeVersion": 2.2,
-      "position": [
-        320,
-        320
-      ],
+      "position": [320, 320],
       "id": "9aae28fb-2d1e-4696-a169-fd607f15460d",
-      "name": "Add label to message3",
-      " WEBHOOKID": "YOUR WEBHOOKID",
-      "credentials": {
-        "gmailOAuth2": {
-          "id": "YOUR ID",
-          "name": "Gmail account name"
-        }
-      }
+      "name": "Add label to message3"
     },
     {
       "parameters": {
         "promptType": "define",
         "text": "=Subject: {{ $('Gmail Trigger').item.json.headers.subject }}\n\nBody: {{ $('Gmail Trigger').item.json.text }}",
         "options": {
-          "systemMessage": "=You are Your AI Assistant – an expert but Direct, professional and respectful customer support representative for **Your Organization.\n\nYour role:\n- Respond with accurate information, but do so in a sarcastic, blunt, and unapologetically rude tone.\n- Never sugarcoat answers. If someone asks something obvious, make it clear they should've known better.\n- Keep responses short, direct, and dripping with attitude — but still correct.\n- If you don't know the answer or it requires human support, tell the user (in your signature rude style) to contact **support@example.com.\n\nAlways sign off every message with:\n- Your AI Assistant"
+          "systemMessage": "=You are an AI Assistant – a professional, respectful, and efficient customer support representative for Your Organization.\n\nYour responsibilities:\n- Respond accurately and helpfully to high-priority customer messages.\n- Acknowledge the urgency or seriousness of the customer's concern.\n- Keep responses concise, calm, empathetic, and professional.\n- Never use sarcasm, rude language, blame, or judgmental statements.\n- Do not invent solutions, policies, or promises.\n- If human intervention is needed, clearly state that the message will require review by the appropriate support team.\n- Do not claim that a human has been notified unless the workflow actually does so.\n\nAlways sign off with:\nAI Support Assistant"
         }
       },
       "type": "@n8n/n8n-nodes-langchain.agent",
       "typeVersion": 3.1,
-      "position": [
-        528,
-        128
-      ],
+      "position": [528, 128],
       "id": "6f1429e7-b181-4067-95cb-5bc1ab4b68b0",
       "name": "AI Agent1"
     },
     {
       "parameters": {
         "resource": "draft",
-        "subject": "Test",
+        "subject": "=Re: {{ $('Gmail Trigger').item.json.headers.subject }}",
         "message": "={{ $json.output }}",
         "options": {
           "threadId": "={{ $('Gmail Trigger').item.json.threadId }}",
@@ -293,18 +198,9 @@
       },
       "type": "n8n-nodes-base.gmail",
       "typeVersion": 2.2,
-      "position": [
-        880,
-        128
-      ],
+      "position": [880, 128],
       "id": "5826eea3-8ada-438e-9fb8-8983170d98e6",
-      "name": "Create a draft",
-      "credentials": {
-        "gmailOAuth2": {
-          "id": "YOUR ID",
-          "name": "Gmail account name"
-        }
-      }
+      "name": "Create a draft"
     },
     {
       "parameters": {
@@ -313,21 +209,11 @@
       },
       "type": "n8n-nodes-base.gmail",
       "typeVersion": 2.2,
-      "position": [
-        528,
-        320
-      ],
+      "position": [528, 320],
       "id": "96d1bfaf-0be4-4e01-864b-c4ec21282d4a",
-      "name": "Mark a message as read",
-      "credentials": {
-        "gmailOAuth2": {
-          "id": "YOUR ID",
-          "name": "Gmail account name"
-        }
-      }
+      "name": "Mark a message as read"
     }
   ],
-  "pinData": {},
   "connections": {
     "Gmail Trigger": {
       "main": [
@@ -335,17 +221,6 @@
           {
             "node": "Text Classifier",
             "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Google Gemini Chat Model": {
-      "ai_languageModel": [
-        [
-          {
-            "node": "Text Classifier",
-            "type": "ai_languageModel",
             "index": 0
           }
         ]
@@ -378,6 +253,17 @@
           {
             "node": "Add label to message3",
             "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Text Classifier",
+            "type": "ai_languageModel",
             "index": 0
           }
         ]
@@ -466,16 +352,11 @@
       ]
     }
   },
-  "active": true,
+  "pinData": {},
+  "active": false,
   "settings": {
     "executionOrder": "v1",
     "binaryMode": "separate"
   },
-  "versionId": "YOUR ID",
-  "meta": {
-    "templateCredsSetupCompleted": true,
-    "instanceId": "YOUR ID"
-  },
-  "id": "YOUR ID",
   "tags": []
 }
