@@ -125,3 +125,7 @@ GitHub: \[Deeeps02](https://github.com/Deeeps02)
 
 \*Built as a practical AI and workflow automation project.\*
 
+
+## Workflow Screenshot
+
+![AI Inbox Triage Workflow](screenshots/ai-inbox-triage.png)
