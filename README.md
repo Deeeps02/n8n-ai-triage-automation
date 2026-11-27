@@ -32,11 +32,11 @@ AI Inbox Triage Automation demonstrates how workflow automation and AI can help 
 
 
 
-\- \*\*Workflow Automation:\*\* n8n
+\- Workflow Automation: n8n
 
-\- \*\*AI Integration:\*\* Configured AI service
+\- AI Integration: Configured AI service
 
-\- \*\*Workflow Format:\*\* JSON
+\- Workflow Format:JSON
 
 
 
@@ -111,7 +111,7 @@ Getting Started
 
 
 
-\*\*Deepthi S\*\*
+Deepthi S
 
 
 
