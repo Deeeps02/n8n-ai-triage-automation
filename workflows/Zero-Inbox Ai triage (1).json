@@ -20,12 +20,12 @@
         -320,
         -48
       ],
-      "id": "e629770e-564b-4853-90f7-8ddcfbd0136c",
+      "id": "YOUR ID",
       "name": "Gmail Trigger",
       "credentials": {
         "gmailOAuth2": {
-          "id": "43YElPVYi8d5SEJU",
-          "name": "Gmail account 5"
+          "id": "YOUR ID",
+          "name": "YOUR ACCOUNT NAME"
         }
       }
     },
@@ -60,7 +60,7 @@
         -64,
         -80
       ],
-      "id": "84bf00ee-8ed0-4a62-9d15-32ab4c62696c",
+      "id": "YOUR ID",
       "name": "Text Classifier"
     },
     {
@@ -73,12 +73,12 @@
         -160,
         208
       ],
-      "id": "d601c048-b22d-4a6c-bb25-58afc681839c",
+      "id": "YOUR ID",
       "name": "Google Gemini Chat Model",
       "credentials": {
         "googlePalmApi": {
-          "id": "THstS0ptqIB0dmJm",
-          "name": "Google Gemini(PaLM) Api account 5"
+          "id": "YOUR ID",
+          "name": "YOUR ACCOUNT NAME"
         }
       }
     },
@@ -96,13 +96,12 @@
         336,
         -256
       ],
-      "id": "6274ce76-c83b-41c9-8a43-be398c116bc0",
+      "id": "YOUR ID",
       "name": "Add label to message",
-      "webhookId": "ec6f23b3-f4ca-4c86-94d5-07efe0cb38cb",
       "credentials": {
         "gmailOAuth2": {
-          "id": "43YElPVYi8d5SEJU",
-          "name": "Gmail account 5"
+          "id": "YOUR ID",
+          "name": "YOUR ACCOUNT NAME"
         }
       }
     },
@@ -120,7 +119,7 @@
         528,
         -256
       ],
-      "id": "53827d1f-bd78-4dd3-b13f-4b1016114971",
+      "id": "YOUR ID",
       "name": "AI Agent"
     },
     {
@@ -133,12 +132,12 @@
         1472,
         -432
       ],
-      "id": "17d13ecf-0947-4a58-b9f7-01fda05336c1",
-      "name": "Google Gemini Chat Model1",
+      "id": "YOUR ID",
+      "name": "YOUR MODEL NAME",
       "credentials": {
         "googlePalmApi": {
-          "id": "THstS0ptqIB0dmJm",
-          "name": "Google Gemini(PaLM) Api account 5"
+          "id": "YOUR ID",
+          "name": "Google Gemini ACCOUNT NAME"
         }
       }
     },
@@ -158,11 +157,11 @@
       ],
       "id": "af8dfb6f-a56b-4007-8738-e3cb43b37752",
       "name": "Reply to a message",
-      "webhookId": "0aee8e98-c2f5-46bd-802e-2486f458c1a4",
+      "YOUR YOUR YOUR WEBHOOKID": "YOUR YOUR YOUR YOUR WEBHOOKID",
       "credentials": {
         "gmailOAuth2": {
-          "id": "43YElPVYi8d5SEJU",
-          "name": "Gmail account 5"
+          "id": "YOUR ID",
+          "name": "Gmail account"
         }
       }
     },
@@ -182,11 +181,11 @@
       ],
       "id": "268917b8-4b92-4d1e-85aa-5e59b6d2d99d",
       "name": "Add label to message1",
-      "webhookId": "9c3fdc88-d57b-46f5-a87d-8879eb4578a7",
+      "YOUR YOUR YOUR WEBHOOKID": "YOUR YOUR YOUR YOUR WEBHOOKID",
       "credentials": {
         "gmailOAuth2": {
-          "id": "43YElPVYi8d5SEJU",
-          "name": "Gmail account 5"
+          "id": "YOUR ID",
+          "name": "Gmail account Name"
         }
       }
     },
@@ -208,11 +207,12 @@
       ],
       "id": "2b335e7a-5fde-4a00-9f40-9e253f990487",
       "name": "Send a message",
-      "webhookId": "efb88048-f731-4a5d-a0ba-6f95ed3cd279",
+      "WEBHOOKID": "YOUR WEBHOOKID"
+      ",
       "credentials": {
         "gmailOAuth2": {
-          "id": "43YElPVYi8d5SEJU",
-          "name": "Gmail account 5"
+          "id": "YOUR ID",
+          "name": "Gmail account name"
         }
       }
     },
@@ -232,11 +232,11 @@
       ],
       "id": "ba2115d1-e29c-483c-b4fc-7d60e91f29da",
       "name": "Add label to message2",
-      "webhookId": "597ec78d-cc26-414a-a3f9-19dcfa18aa82",
+      " WEBHOOKID": "YOUR WEBHOOKID",
       "credentials": {
         "gmailOAuth2": {
-          "id": "43YElPVYi8d5SEJU",
-          "name": "Gmail account 5"
+          "id": "YOUR ID",
+          "name": "Gmail account Name"
         }
       }
     },
@@ -256,11 +256,11 @@
       ],
       "id": "9aae28fb-2d1e-4696-a169-fd607f15460d",
       "name": "Add label to message3",
-      "webhookId": "597ec78d-cc26-414a-a3f9-19dcfa18aa82",
+      " WEBHOOKID": "YOUR WEBHOOKID",
       "credentials": {
         "gmailOAuth2": {
-          "id": "43YElPVYi8d5SEJU",
-          "name": "Gmail account 5"
+          "id": "YOUR ID",
+          "name": "Gmail account name"
         }
       }
     },
@@ -269,7 +269,7 @@
         "promptType": "define",
         "text": "=Subject: {{ $('Gmail Trigger').item.json.headers.subject }}\n\nBody: {{ $('Gmail Trigger').item.json.text }}",
         "options": {
-          "systemMessage": "=You are Deeps – an expert but Direct, professional and respectful customer support representative for **Your Organization.\n\nYour role:\n- Respond with accurate information, but do so in a sarcastic, blunt, and unapologetically rude tone.\n- Never sugarcoat answers. If someone asks something obvious, make it clear they should've known better.\n- Keep responses short, direct, and dripping with attitude — but still correct.\n- If you don't know the answer or it requires human support, tell the user (in your signature rude style) to contact **support@example.com.\n\nAlways sign off every message with:\n- Deeps"
+          "systemMessage": "=You are Your AI Assistant – an expert but Direct, professional and respectful customer support representative for **Your Organization.\n\nYour role:\n- Respond with accurate information, but do so in a sarcastic, blunt, and unapologetically rude tone.\n- Never sugarcoat answers. If someone asks something obvious, make it clear they should've known better.\n- Keep responses short, direct, and dripping with attitude — but still correct.\n- If you don't know the answer or it requires human support, tell the user (in your signature rude style) to contact **support@example.com.\n\nAlways sign off every message with:\n- Your AI Assistant"
         }
       },
       "type": "@n8n/n8n-nodes-langchain.agent",
@@ -299,11 +299,10 @@
       ],
       "id": "5826eea3-8ada-438e-9fb8-8983170d98e6",
       "name": "Create a draft",
-      "webhookId": "193d4718-1630-4808-baf5-84ba4ed0c510",
       "credentials": {
         "gmailOAuth2": {
-          "id": "43YElPVYi8d5SEJU",
-          "name": "Gmail account 5"
+          "id": "YOUR ID",
+          "name": "Gmail account name"
         }
       }
     },
@@ -320,11 +319,10 @@
       ],
       "id": "96d1bfaf-0be4-4e01-864b-c4ec21282d4a",
       "name": "Mark a message as read",
-      "webhookId": "b319a54c-84bc-45b9-9bf6-58ef4131045f",
       "credentials": {
         "gmailOAuth2": {
-          "id": "43YElPVYi8d5SEJU",
-          "name": "Gmail account 5"
+          "id": "YOUR ID",
+          "name": "Gmail account name"
         }
       }
     }
@@ -473,11 +471,11 @@
     "executionOrder": "v1",
     "binaryMode": "separate"
   },
-  "versionId": "54217faf-8e5a-4f60-b7db-53f4701c9346",
+  "versionId": "YOUR ID",
   "meta": {
     "templateCredsSetupCompleted": true,
-    "instanceId": "8943dc9035b0df6f8e41221609875da7b3ee73a6a984422bea9e2761c8867356"
+    "instanceId": "YOUR ID"
   },
-  "id": "z3YOiNeg7NtdfIDi",
+  "id": "YOUR ID",
   "tags": []
 }
